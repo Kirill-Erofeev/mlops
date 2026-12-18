@@ -12,6 +12,7 @@
     <a class="brand" href="/"><img src="/static/mark.svg" width="36" height="36" alt="">Метр</a>
     <nav aria-label="Разделы">
       <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Оценка</a>
+      <a href="/dashboard" {% if request.path == '/dashboard' %}aria-current="page"{% endif %}>Мониторинг</a>
     </nav>
     <span class="city"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 7Q14 11 8 17Q2 11 2 7a6 6 0 1 1 12 0Z"/><circle cx="8" cy="7" r="2"/></svg>Москва</span>
   </div></header>

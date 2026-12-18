@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Мониторинг{% endblock %}
+{% block body %}
+  <h1>Мониторинг</h1>
+  <p class="lead">Последние 100 запросов к сервису оценки. Время московское.</p>
+  <div class="stats">
+    <div>Запросы<b>{{ rows|length }}</b></div>
+    <div>Успешные<b>{{ successes }}</b></div>
+    <div>Ввод · 4xx<b>{{ invalid }}</b></div>
+    <div>Сервер · 5xx<b>{{ "%.1f%%"|format(errors) if errors is not none else "—" }}</b></div>
+    <div>Задержка p95<b>{{ "%.2f мс"|format(p95) if p95 is not none else "—" }}</b></div>
+  </div>
+  <section class="card history">
+    <h2>История расчётов</h2>
+    {% if rows %}
+      <p class="drift">Средняя площадь в запросах <strong>{{ "%.1f м²"|format(area) if area is not none else "—" }}</strong>
+        {% if reference %} · при обучении <strong>{{ "%.1f м²"|format(reference) }}</strong>{% endif %}</p>
+      <div class="scroll" tabindex="0">
+        <table>
+          <thead><tr><th>Дата и время</th><th>Площадь</th><th>Комнат</th><th>Этаж</th><th>Модель</th><th>Ответ</th><th>Статус</th><th>Время</th></tr></thead>
+          <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>{{ row.ts }}</td>
+              {% if row.area is not none %}
+                <td>{{ row.area }} м²</td><td>{{ row.rooms }} комн.</td><td>Этаж {{ row.floor }} из {{ row.total_floors }}</td>
+              {% else %}<td colspan="3">Некорректный ввод</td>{% endif %}
+              <td>{{ row.model }}</td>
+              <td>{{ "{:,}".format(row.price).replace(",", " ") + " ₽" if row.price else "—" }}</td>
+              <td><span class="{{ 'ok' if row.status == 200 else 'bad' }}">{{ row.status }}</span></td>
+              <td>{{ "%.2f"|format(row.latency_ms) }} мс</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="drift">Здесь появятся параметры квартир и ответы модели. <a href="/">Выполнить первый расчёт →</a></p>
+    {% endif %}
+  </section>
+{% endblock %}
