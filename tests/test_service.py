@@ -7,8 +7,15 @@ FLAT = {"area": 62.5, "rooms": 2, "floor": 6, "total_floors": 12}
 
 
 @pytest.fixture
-def client():
-    app = create_app({"TESTING": True, "API_TOKEN": "", "MODEL_NAME": "baseline_const"})
+def client(tmp_path):
+    app = create_app(
+        {
+            "TESTING": True,
+            "API_TOKEN": "",
+            "MODEL_NAME": "baseline_const",
+            "HISTORY_DB": tmp_path / "test.db",
+        }
+    )
     return app.test_client()
 
 
@@ -41,9 +48,14 @@ def test_feature_contract():
     assert build_features(32, 0, 1, 5) == [32, 5, 0, 0, 0, 1, 0]
 
 
-def test_optional_bearer():
+def test_optional_bearer(tmp_path):
     client = create_app(
-        {"TESTING": True, "API_TOKEN": "fixture", "MODEL_NAME": "baseline_const"}
+        {
+            "TESTING": True,
+            "API_TOKEN": "fixture",
+            "MODEL_NAME": "baseline_const",
+            "HISTORY_DB": tmp_path / "test.db",
+        }
     ).test_client()
     assert client.post("/api/numbers", json=FLAT).status_code == 401
     headers = {"Authorization": "Bearer fixture"}
