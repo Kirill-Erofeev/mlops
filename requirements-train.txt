@@ -1,0 +1,3 @@
+-r requirements-data.txt
+mlflow==3.18.2
+pandas>=2.2,<3
