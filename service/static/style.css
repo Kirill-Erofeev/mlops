@@ -81,3 +81,31 @@ th{color:var(--muted);background:#f6f8fc;position:sticky;top:0}
   .summary{min-height:360px}
   .price{font-size:clamp(27px,8.2vw,39px)}
 }
+.chat{align-items:stretch}
+.chat .fields{gap:16px}
+.chat textarea{resize:vertical;font-size:16px;font-weight:400}
+.examples{display:flex;flex-wrap:wrap;gap:7px}
+.examples button{width:auto;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:500;color:#2948c0;background:#edf2ff}
+.examples button:hover{background:#dce7ff}
+.choice{display:flex;align-items:center;gap:9px}
+.choice input{margin:0;width:17px;height:17px;accent-color:var(--blue)}
+.chat small{display:block;color:var(--muted);margin-top:5px}
+.conversation{background:linear-gradient(145deg,#deeaff,#ecebff 75%,#ffe8df);border-radius:24px;padding:32px;min-width:0}
+.conversation h2{margin-bottom:20px}
+.intro{max-width:380px;color:#425884}
+#thread{max-height:340px;overflow:auto;scrollbar-width:thin}
+#thread p{width:fit-content;padding:14px 18px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.question{margin:0 0 12px auto;background:var(--blue);color:white;border-radius:18px 18px 3px 18px}
+.reply{background:white;border-radius:18px 18px 18px 3px;margin:0 0 16px}
+.reply strong{display:block;color:var(--blue);font-size:13px;margin-bottom:6px}
+#matches{margin-top:34px}
+#listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px;margin-top:18px}
+.listing{padding:24px;min-width:0}
+.listing h3{margin:0 0 10px;font-weight:600;font-size:16px}
+.listing strong{font-size:24px;letter-spacing:-.03em}
+.listing p{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.listing details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.listing summary{font-size:14px;color:var(--blue);cursor:pointer}
+.listing details p{margin-top:12px}
+@media(max-width:900px){#listings{grid-template-columns:1fr}.conversation{padding:22px}}
+@media(max-width:360px){nav{gap:12px}nav a{font-size:14px}}

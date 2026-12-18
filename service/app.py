@@ -10,6 +10,7 @@ from dotenv import dotenv_values
 from flask import Flask, g, render_template, request
 
 from service.history import record, summary
+from service.llm_chat import ChatError, ask
 from service.predict import build_features, get_predictor, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,8 @@ def create_app(config=None):
     app.config.from_mapping(
         MAX_CONTENT_LENGTH=16_384,
         HISTORY_DB=ROOT / "history.db",
+        LISTINGS_DB=ROOT / "features/listings.db",
+        RAG_PROVIDER=settings.get("RAG_PROVIDER", "blockrun"),
         API_TOKEN=settings.get("API_TOKEN", ""),
         MODEL_NAME=settings.get("MODEL_NAME", "auto"),
     )
@@ -47,6 +50,26 @@ def create_app(config=None):
     def dashboard():
         stats = summary(app.config["HISTORY_DB"], ROOT / "features/metrics.json")
         return render_template("dashboard.html", **stats)
+
+    @app.get("/chat")
+    def chat_page():
+        return render_template(
+            "chat.html",
+            cloud=app.config["RAG_PROVIDER"] == "blockrun",
+            auth=bool(app.config["API_TOKEN"]),
+        )
+
+    @app.post("/api/chat")
+    def chat():
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return {"error": "Ожидается объект JSON."}, 400
+        # A caller must explicitly opt in to forwarding filtered housing facts.
+        provider = app.config["RAG_PROVIDER"] if data.get("cloud") is True else "offline"
+        try:
+            return ask(data.get("question"), app.config["LISTINGS_DB"], provider=provider)
+        except ChatError as exc:
+            return {"error": str(exc)}, exc.status_code
 
     @app.after_request
     def log_estimate(response):

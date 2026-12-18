@@ -6,3 +6,6 @@ numpy>=2.0,<3
 scikit-learn==1.8.0
 joblib>=1.4,<2
 PyYAML>=6,<7
+haystack-ai==2.31.1
+sqlite-vec==0.1.9
+snowballstemmer==3.2.1
