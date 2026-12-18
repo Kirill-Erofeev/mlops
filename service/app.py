@@ -18,10 +18,13 @@ def create_app(config=None):
     app.config.from_mapping(
         MAX_CONTENT_LENGTH=16_384,
         API_TOKEN=settings.get("API_TOKEN", ""),
-        MODEL_NAME=settings.get("MODEL_NAME", "baseline_const"),
+        MODEL_NAME=settings.get("MODEL_NAME", "auto"),
     )
     app.config.update(config or {})
     model = app.config["MODEL_NAME"]
+    if model == "auto":
+        model = "trained" if (ROOT / "features/model.joblib").is_file() else "baseline_const"
+        app.config["MODEL_NAME"] = model
     predict = get_predictor(model)
 
     @app.before_request
@@ -52,7 +55,7 @@ def create_app(config=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Сервис оценки квартир")
-    parser.add_argument("-m", "--model")
+    parser.add_argument("-m", "--model", choices=["auto", "trained", "baseline_const"])
     parser.add_argument("--port", type=int, default=5500)
     args = parser.parse_args()
     create_app({"MODEL_NAME": args.model} if args.model else {}).run(

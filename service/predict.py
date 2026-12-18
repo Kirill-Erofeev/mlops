@@ -1,4 +1,5 @@
 import math
+from pathlib import Path
 
 FEATURES = (
     "total_meters",
@@ -55,4 +56,15 @@ def baseline_const(rows):
 def get_predictor(name):
     if name == "baseline_const":
         return baseline_const
+    if name == "trained":
+        import joblib
+
+        model_path = Path(__file__).resolve().parents[1] / "features" / "model.joblib"
+        if not model_path.is_file():
+            raise FileNotFoundError("Нет обученной модели. Запустите python train.py.")
+        # The path is fixed to a local training output, never a request parameter.
+        model = joblib.load(model_path)
+        if model.n_features_in_ != len(FEATURES):
+            raise ValueError("Схема признаков изменилась. Повторите обучение.")
+        return model.predict
     raise ValueError(f"Неизвестная модель {name}")
