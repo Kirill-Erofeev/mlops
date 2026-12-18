@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#7399fd"/><stop offset="1" stop-color="#304bcc"/></linearGradient>
+<linearGradient id="river" x2="0" y2="1"><stop stop-color="#789cf7"/><stop offset="1" stop-color="#adc9ff"/></linearGradient>
+<pattern id="grid" width="9" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H9V10" fill="none" stroke="#f3f5ff" opacity=".6"/></pattern>
+<pattern id="lines" width="20" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h20" stroke="#f4fbff" opacity=".7"/></pattern>
+</defs>
+<circle fill="#ffc093" cx="424" cy="93" r="63"/>
+<path fill="#fff" opacity=".8" d="M42 70q12-19 31-12 21-33 44 0 17-3 29 12Zm274-30q14-14 27-9 12-15 25 0 14-1 19 9Z"/>
+<path fill="#b9cafc" d="M0 111h24v13h19V94h16V78h8v16h14v32h25v-21h41v31h178v-28h21V96h39v35h47v-11h28v-20h19V81h15v19h20v31h13V83h10v-9h9v9h14v120H0Z"/>
+<path fill="#809ced" d="M0 164h35v-19h29v-8h32v39h25V86h34v48h19v64H0ZM346 180v-32h33v-21h22v12h17v18h12v-10h31v33h31v-60h22v-8h33v39h13v55H346Z"/>
+<path fill="#384db6" d="M161 189V69l51-9v129Z"/><path fill="#6a91ec" d="M159 69l39 6v115h-39Z"/><path fill="url(#grid)" d="M159 69l39 6v115h-39Z"/>
+<path fill="url(#glass)" d="M212 190V40l28-15 13 10v155Z"/><path fill="#3247b5" d="M240 25v165h13V35Z"/><path fill="url(#lines)" d="M212 190V40l28-15v165Z"/>
+<path fill="url(#glass)" d="M254 190V19L289 4q26 65 13 186Z"/><path fill="#263eac" d="M289 4q-12 66-2 186h15q13-121-13-186Z"/><path fill="url(#grid)" d="M254 190V19L289 4q-12 66-2 186Z"/>
+<path fill="#5379e1" d="M305 191q37-69 7-124l34-12q34 47-6 136Z"/><path fill="#3349ba" d="M312 67q45 62 28 124h-35q37-69 7-124"/><path fill="url(#lines)" d="M305 191q37-69 7-124l34-12q34 47-6 136Z"/>
+<path fill="#132f88" d="M0 192h560v17H0Z"/>
+<path fill="#2543a3" d="M0 175q8-30 30-10 20-30 35 6 15-15 32 6 24-28 41 6h37q13-19 26-9 22-21 45 12h70q19-22 31-10 23-26 41 5 11-27 31-8 22-27 40 6 12-9 20-3 7-17 24-13 22-29 36 2 16-9 21 5v27H0Z"/>
+<path fill="url(#river)" d="M0 203h560v37H0Z"/>
+<path d="M0 160q70 55 172 37m185 15h97m-239 15h72m-221-8h42m369 11h64" fill="none" stroke="#eaf3ff" stroke-width="3"/>
+<path d="M0 148q81 57 195 58M73 122v83m-39-38 39-45 44 68m-44-68 80 78" stroke="#4661c5" stroke-width="4" fill="none"/>
+</svg>

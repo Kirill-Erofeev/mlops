@@ -1,0 +1,42 @@
+/БРС, РПД и баллы/
+/Лекции/
+/Подготовка к экзамену/
+/Полезные материалы/
+/src-20261123T131934Z-1-001.zip
+/.work/
+/.verification/
+/artifacts/
+*.joblib
+*.xlsx
+*.csv
+*.zip
+.dvcignore.tmp
+
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+/data/
+/features/
+/mlruns/
+/mlartifacts/
+/logs/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/.dvc/cache/
+/.dvc/tmp/
+/.dvc/config.local

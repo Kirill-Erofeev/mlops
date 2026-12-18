@@ -1,0 +1,1 @@
+"""Moscow apartment price estimator."""
