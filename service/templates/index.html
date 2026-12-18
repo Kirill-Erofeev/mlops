@@ -19,7 +19,11 @@
       <h2>Цена предложения</h2>
       <div class="price" id="amount">— ₽</div>
       <p id="unit">Заполните форму для расчёта</p>
+      {% if model == 'trained' %}
+      <p class="note">Оценка по объявлениям за ноябрь 2023 года. Район и состояние квартиры в расчёте не учитываются.</p>
+      {% else %}
       <p class="note">Демонстрационная модель возвращает фиксированную сумму.</p>
+      {% endif %}
       <img class="sky" src="/static/moscow.svg" alt="">
     </section>
   </div>
