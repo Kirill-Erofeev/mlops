@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Подбор квартир{% endblock %}
+{% block body %}
+  <h1>Подбор квартир</h1>
+  <p class="lead">Поиск по описаниям из архива Домклик. Проверьте детали в найденных объявлениях.</p>
+  <div class="columns chat">
+    <form class="card fields" id="chat" method="post">
+      <label>Что для вас важно?
+        <textarea name="question" placeholder="Например, есть ли квартиры с балконом и ремонтом?" maxlength="1000" rows="3" required></textarea>
+      </label>
+      <div class="examples">
+        <button type="button">Балкон и ремонт</button>
+        <button type="button">Рядом с метро</button>
+        <button type="button">Подземная парковка</button>
+      </div>
+      {% if auth %}<label>Токен доступа<input type="password" name="token" autocomplete="off" required></label>{% endif %}
+      {% if cloud %}
+      <div>
+        <label class="choice"><input name="cloud" type="checkbox" checked> Ответ через BlockRun</label>
+        <small>В облако уйдут параметры квартир и отобранные слова о жилье. Снимите отметку для локального поиска.</small>
+      </div>
+      {% endif %}
+      <button type="submit">Найти квартиры <span aria-hidden="true">→</span></button>
+    </form>
+    <section class="conversation" aria-live="polite">
+      <h2>Помощник по поиску</h2>
+      <p class="intro">Задайте вопрос о ремонте, планировке или окружении дома. Я подберу до трёх объявлений и покажу источники.</p>
+      <div id="thread" role="log" tabindex="0" aria-label="История диалога"></div>
+    </section>
+  </div>
+  <section id="matches" hidden>
+    <h2>Объявления по последнему запросу</h2>
+    <div id="listings"></div>
+  </section>
+  <script src="/static/chat.js" defer></script>
+{% endblock %}
