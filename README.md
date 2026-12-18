@@ -33,3 +33,4 @@ Invoke-RestMethod -Uri http://127.0.0.1:5500/api/numbers -Method Post -ContentTy
 ## Лабораторные работы
 
 1. [Проектирование сервиса](Семинар%2006.11.2026/README.md) · [Дизайн-документ](design_doc.md)
+2. [Данные и DVC](Семинар%2013.11.2026/README.md)
